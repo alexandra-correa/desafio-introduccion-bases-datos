@@ -1,40 +1,45 @@
 ﻿# Desafío 1 - Introducción a Bases de Datos
 
-Proyecto académico de Desafío Latam.
+**Desafío Latam | Desarrollo de consultas SQL con PostgreSQL**
 
-## Objetivo
+## 1. Descripción del proyecto
 
-Desarrollar consultas SQL para crear una tabla de clientes, insertar diez registros y realizar consultas según su prioridad.
+Este proyecto corresponde al Desafío 1 del módulo Introducción a Bases de Datos.
 
-## Herramientas utilizadas
+El objetivo es trabajar con una tabla de clientes, registrar información de diez clientes diferentes y realizar consultas SQL para obtener información según su nivel de prioridad.
 
-- Visual Studio Code: creación y organización de archivos SQL.
-- Supabase: ejecución de consultas en PostgreSQL alojado en la nube.
-- GitHub: almacenamiento y entrega del proyecto.
+## 2. Herramientas utilizadas
 
-## Estructura
+- **Visual Studio Code:** creación y organización de los archivos SQL.
+- **Supabase:** ejecución de consultas utilizando PostgreSQL en la nube.
+- **GitHub:** almacenamiento y documentación del proyecto.
+
+## 3. Estructura del repositorio
 
 ```text
 desafio-introduccion-bases-datos/
+│
 ├── sql/
 │   ├── 01_crear_tabla.sql
 │   ├── 02_insertar_clientes.sql
 │   ├── 03_top_3_prioridad.sql
 │   ├── 04_prioridad_mayor_5.sql
 │   └── 05_verificar_datos.sql
+│
 ├── resultados/
 │   └── consultas.md
+│
 ├── .gitignore
 └── README.md
 ```
 
-## Desarrollo
+## 4. Desarrollo del desafío
 
-### 1. Creación de la tabla clientes
+### Actividad 1. Creación de la tabla clientes
 
 Se creó la tabla `public.clientes` con los siguientes campos:
 
-| Campo | Tipo |
+| Campo | Tipo de dato |
 |---|---|
 | email | VARCHAR(50) |
 | nombre | VARCHAR |
@@ -42,48 +47,109 @@ Se creó la tabla `public.clientes` con los siguientes campos:
 | empresa | VARCHAR(50) |
 | prioridad | SMALLINT |
 
-Se agregó una restricción para mantener las prioridades entre 1 y 10 y evitar prioridades repetidas.
+También se incorporaron restricciones para establecer que la prioridad debe estar entre 1 y 10 y que cada cliente tenga una prioridad diferente.
 
-### 2. Inserción de datos
+### Actividad 2. Inserción de clientes
 
-Se insertaron diez clientes con correos diferentes y prioridades del 1 al 10.
+Se registraron diez clientes diferentes, utilizando datos de ejemplo.
 
-### 3. Consulta de los tres clientes con mayor prioridad
+Cada registro contiene:
+- Correo electrónico.
+- Nombre.
+- Teléfono.
+- Empresa.
+- Prioridad.
 
-Se utilizó `ORDER BY prioridad DESC` y `LIMIT 3`.
+Las prioridades utilizadas van desde 1 hasta 10, sin repetirse.
 
-Resultado comprobado: prioridades 10, 9 y 8.
+### Actividad 3. Selección de los tres clientes con mayor prioridad
 
-### 4. Consulta de clientes con prioridad superior a 5
+Consulta SQL utilizada:
 
-Se utilizó `WHERE prioridad > 5`.
+```sql
+SELECT *
+FROM public.clientes
+ORDER BY prioridad DESC
+LIMIT 3;
+```
 
-Resultado comprobado: cinco clientes, con prioridades 10, 9, 8, 7 y 6.
+**Resultado comprobado:** tres clientes, correspondientes a las prioridades 10, 9 y 8.
 
-## Ejecución
+### Actividad 4. Selección de clientes con prioridad superior a 5
 
-Los archivos SQL se ejecutaron desde SQL Editor de Supabase.
+Consulta SQL utilizada:
 
-Para repetir el ejercicio, ejecutar los archivos en este orden:
+```sql
+SELECT *
+FROM public.clientes
+WHERE prioridad > 5
+ORDER BY prioridad DESC;
+```
 
-1. `sql/01_crear_tabla.sql`
-2. `sql/02_insertar_clientes.sql`
-3. `sql/03_top_3_prioridad.sql`
-4. `sql/04_prioridad_mayor_5.sql`
-5. `sql/05_verificar_datos.sql`
+**Resultado comprobado:** cinco clientes, correspondientes a las prioridades 10, 9, 8, 7 y 6.
 
-## Alcance y consideraciones de entrega
+## 5. Archivos SQL
 
-La implementación utiliza PostgreSQL mediante Supabase en la nube.
+Los archivos se encuentran en la carpeta `sql` y deben ejecutarse en el siguiente orden desde el SQL Editor de Supabase:
 
-La base de datos interna de Supabase se denomina `postgres`; el nombre del proyecto en Supabase es `desafio-introduccion-bases-datos`.
+| Archivo | Descripción |
+|---|---|
+| 01_crear_tabla.sql | Crea la tabla clientes y sus restricciones. |
+| 02_insertar_clientes.sql | Inserta los diez registros de ejemplo. |
+| 03_top_3_prioridad.sql | Consulta los tres clientes con mayor prioridad. |
+| 04_prioridad_mayor_5.sql | Consulta clientes con prioridad superior a 5. |
+| 05_verificar_datos.sql | Comprueba la cantidad de registros y prioridades diferentes. |
 
-La pauta solicita una base de datos local con nombre personalizado y una demostración en video. Esos requisitos no quedan acreditados mediante esta implementación en la nube y deben considerarse pendientes si se exige su cumplimiento estricto.
+**Importante:** el archivo de inserción utiliza `TRUNCATE TABLE` para vaciar los registros anteriores antes de insertar nuevamente los diez clientes. Ejecutarlo nuevamente reemplaza los registros existentes de esta tabla.
 
-## Estado
+## 6. Resultados obtenidos
 
-- Tabla creada y comprobada.
-- Diez clientes insertados y comprobados.
-- Consulta de los tres clientes de mayor prioridad comprobada.
-- Consulta de prioridad superior a 5 comprobada.
-- Proyecto documentado y almacenado en GitHub.
+Durante el desarrollo se comprobaron los siguientes resultados:
+
+| Verificación | Resultado |
+|---|---:|
+| Clientes registrados | 10 |
+| Prioridades diferentes | 10 |
+| Clientes con mayor prioridad | 3 |
+| Clientes con prioridad superior a 5 | 5 |
+
+Las consultas entregaron los resultados esperados.
+
+El detalle de los resultados se encuentra en `resultados/consultas.md`.
+
+## 7. Consideraciones sobre la implementación
+
+La ejecución de este proyecto se realizó utilizando Supabase, que proporciona una instancia PostgreSQL alojada en la nube.
+
+La base de datos utilizada dentro del proyecto Supabase es `postgres`. El nombre del proyecto Supabase es `desafio-introduccion-bases-datos`.
+
+Esta modalidad permitió desarrollar y comprobar las consultas solicitadas sin instalar PostgreSQL localmente, debido a las restricciones de instalación del computador utilizado.
+
+Sin embargo, es importante distinguir esta implementación de los requisitos originales de la pauta:
+
+- La pauta solicita crear una base de datos local con un nombre personalizado.
+- También solicita ingresar a ella desde el cliente PostgreSQL en la terminal.
+- Se exige un video de máximo 10 minutos, con explicación y demostración de las acciones realizadas en PostgreSQL instalado localmente.
+- El enlace del video debe compartirse en el LMS.
+
+La ejecución en Supabase no acredita por sí sola esos requisitos locales ni reemplaza el video solicitado.
+
+## 8. Estado del proyecto
+
+- [x] Creación de la tabla clientes en Supabase.
+- [x] Inserción de diez clientes diferentes.
+- [x] Consulta de los tres clientes con mayor prioridad.
+- [x] Consulta de clientes con prioridad superior a 5.
+- [x] Verificación de los resultados.
+- [x] Documentación del proyecto.
+- [x] Publicación del código en GitHub.
+- [ ] Demostración mediante PostgreSQL local.
+- [ ] Grabación y entrega del video solicitado en la pauta.
+
+---
+
+**Repositorio GitHub:**
+
+https://github.com/alexandra-correa/desafio-introduccion-bases-de-datos
+
+**Proyecto académico desarrollado para Desafío Latam.**
